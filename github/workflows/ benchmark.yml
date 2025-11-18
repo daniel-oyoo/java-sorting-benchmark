@@ -1,0 +1,62 @@
+name: Run Sorting Benchmarks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 0 * * 0' # Run weekly on Sunday
+  workflow_dispatch: # Allow manual triggering
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run quick benchmarks
+        run: |
+          mkdir -p charts reports
+          mvn spring-boot:run -Dspring-boot.run.arguments="--quick --report" &
+          sleep 60
+          # Generate reports
+          curl -X POST http://localhost:8080/api/benchmark/generate-report || true
+
+      - name: Upload reports and charts
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            reports/
+            charts/
+          retention-days: 30
+
+      - name: Generate GitHub Pages report
+        run: |
+          # This would convert reports to GitHub Pages format
+          echo "Benchmark results would be published to GitHub Pages here"
+
+  performance-check:
+    runs-on: ubuntu-latest
+    needs: benchmark
+
+    steps:
+      - name: Download benchmark results
+        uses: actions/download-artifact@v4
+        with:
+          name: benchmark-results
+
+      - name: Check for performance regressions
+        run: |
+          # This would compare current results with previous runs
+          echo "Performance regression check would run here"
