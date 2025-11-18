@@ -1,4 +1,4 @@
-package com.sortingbenchmark.visualization;
+package org.example.sortingbenchmark.visualization;
 
 import org.knowm.xchart.*;
 import org.knowm.xchart.style.Styler;
@@ -99,7 +99,7 @@ public class ChartGenerator {
                 .build();
 
         chart.getStyler().setLegendPosition(Styler.LegendPosition.InsideNE);
-        chart.getStyler().setHasAnnotations(true);
+     //   chart.getStyler().setLabelsRotation(true);
 
         // Extract data for n=10,000 for comparison
         Map<String, Double> comparisonData = new HashMap<>();

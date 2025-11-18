@@ -1,4 +1,4 @@
-package com.sortingbenchmark.algorithms;
+package org.example.sortingbenchmark.algorithms;
 
 public class SelectionSort implements SortAlgorithm {
     @Override

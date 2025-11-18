@@ -1,4 +1,4 @@
-package com.sortingbenchmark.web;
+package org.example.sortingbenchmark.web;
 
 import java.time.LocalDateTime;
 
@@ -55,7 +55,7 @@ public class ResultDTO {
     }
 
     // Static factory method to convert from BenchmarkResult
-    public static ResultDTO fromBenchmarkResult(com.sortingbenchmark.model.BenchmarkResult result) {
+    public static ResultDTO fromBenchmarkResult(org.example.sortingbenchmark.model.BenchmarkResult result) {
         ResultDTO dto = new ResultDTO();
         dto.setId(result.getId());
         dto.setAlgorithm(result.getAlgorithm());
@@ -101,7 +101,7 @@ public class ResultDTO {
         };
     }
 
-    private static double calculateEfficiencyScore(com.sortingbenchmark.model.BenchmarkResult result) {
+    private static double calculateEfficiencyScore(org.example.sortingbenchmark.model.BenchmarkResult result) {
         // Score based on time and memory efficiency
         double timeScore = Math.max(0, 100 - (result.getTimeMillis() / 100)); // Lower time = higher score
         double memoryScore = Math.max(0, 100 - (result.getMemoryKB() / 1024)); // Lower memory = higher score

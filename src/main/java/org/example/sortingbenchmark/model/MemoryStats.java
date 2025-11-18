@@ -1,4 +1,4 @@
-package com.sortingbenchmark.model;
+package org.example.sortingbenchmark.model;
 
 public class MemoryStats {
     private long usedMemory;

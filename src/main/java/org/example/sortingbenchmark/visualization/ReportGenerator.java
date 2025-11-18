@@ -1,8 +1,8 @@
-package com.sortingbenchmark.visualization;
+package org.example.sortingbenchmark.visualization;
 
-import com.sortingbenchmark.model.BenchmarkResult;
-import com.sortingbenchmark.model.StatisticalSummary;
-import com.sortingbenchmark.web.ResultDTO;
+import org.example.sortingbenchmark.model.BenchmarkResult;
+import org.example.sortingbenchmark.model.StatisticalSummary;
+import org.example.sortingbenchmark.web.ResultDTO;
 import org.knowm.xchart.*;
 import org.knowm.xchart.style.Styler;
 import org.knowm.xchart.style.markers.SeriesMarkers;
@@ -225,7 +225,6 @@ public class ReportGenerator {
                 .build();
 
         efficiencyChart.getStyler().setLegendPosition(Styler.LegendPosition.InsideNE);
-        efficiencyChart.getStyler().setHasAnnotations(true);
 
         Map<String, Double> avgEfficiencyByAlgorithm = results.stream()
                 .collect(Collectors.groupingBy(
@@ -238,7 +237,7 @@ public class ReportGenerator {
                 .map(avgEfficiencyByAlgorithm::get)
                 .collect(Collectors.toList());
 
-        efficiencyChart.addSeries("Efficiency Score", algorithms, efficiencies);
+        CategorySeries series = efficiencyChart.addSeries("Efficiency Score", algorithms, efficiencies);
 
         // Color bars based on efficiency
         Color[] colors = new Color[algorithms.size()];
@@ -387,29 +386,29 @@ public class ReportGenerator {
                 writer.write("-".repeat(algorithm.length() + 1) + "\n");
 
                 double avgTime = algoResults.stream()
-                        .mapToLong(BenchmarkResult::getTimeNanos)
+                        .mapToDouble(BenchmarkResult::getTimeMillis)
                         .average().orElse(0);
                 double avgMemory = algoResults.stream()
-                        .mapToLong(BenchmarkResult::getMemoryUsed)
+                        .mapToDouble(BenchmarkResult::getMemoryKB)
                         .average().orElse(0);
 
-                writer.write(String.format("  Average Time:     %,12.2f ns%n", avgTime));
-                writer.write(String.format("  Average Memory:   %,12.2f bytes%n", avgMemory));
-                writer.write(String.format("  Time/Memory Ratio: %,10.2f ns/byte%n", avgTime / Math.max(1, avgMemory)));
+                writer.write(String.format("  Average Time:     %,12.2f ms%n", avgTime));
+                writer.write(String.format("  Average Memory:   %,12.2f KB%n", avgMemory));
+                writer.write(String.format("  Time/Memory Ratio: %,10.2f ms/KB%n", avgTime / Math.max(1, avgMemory)));
 
                 // Performance by data type
                 writer.write("  Performance by Data Type:\n");
                 Map<String, Double> timeByType = algoResults.stream()
                         .collect(Collectors.groupingBy(
                                 BenchmarkResult::getDataType,
-                                Collectors.averagingLong(BenchmarkResult::getTimeNanos)
+                                Collectors.averagingDouble(BenchmarkResult::getTimeMillis)
                         ));
 
                 timeByType.entrySet().stream()
                         .sorted(Map.Entry.comparingByValue())
                         .forEach(typeEntry -> {
                             try {
-                                writer.write(String.format("    %-15s: %,10.2f ns%n",
+                                writer.write(String.format("    %-15s: %,10.2f ms%n",
                                         typeEntry.getKey(), typeEntry.getValue()));
                             } catch (IOException e) {
                                 e.printStackTrace();
@@ -554,10 +553,10 @@ public class ReportGenerator {
                 List<BenchmarkResult> algoResults = entry.getValue();
 
                 double avgTime = algoResults.stream()
-                        .mapToLong(BenchmarkResult::getTimeNanos)
+                        .mapToDouble(BenchmarkResult::getTimeMillis)
                         .average().orElse(0);
                 double avgMemory = algoResults.stream()
-                        .mapToLong(BenchmarkResult::getMemoryUsed)
+                        .mapToDouble(BenchmarkResult::getMemoryKB)
                         .average().orElse(0);
 
                 boolean isFastest = fastest != null && algorithm.equals(fastest.getKey());
@@ -565,7 +564,7 @@ public class ReportGenerator {
 
                 String rowClass = "";
                 if (isFastest) rowClass = "best";
-                else if (avgTime > fastest.getValue() * 10) rowClass = "worst"; // 10x slower than fastest
+                else if (avgTime > (fastest != null ? fastest.getValue() / 1_000_000 * 10 : 0)) rowClass = "worst"; // 10x slower than fastest
 
                 writer.write(String.format("""
                                 <tr class="%s">
@@ -578,8 +577,8 @@ public class ReportGenerator {
                     """,
                         rowClass,
                         algorithm,
-                        avgTime / 1_000_000,
-                        avgMemory / 1024,
+                        avgTime,
+                        avgMemory,
                         avgTime / Math.max(1, avgMemory),
                         bestForAlgo.getOrDefault(algorithm, "General")
                 ));
@@ -608,7 +607,7 @@ public class ReportGenerator {
                     </div>
                 </body>
                 </html>
-                """, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+                """);
         }
     }
 
@@ -624,7 +623,6 @@ public class ReportGenerator {
                 .build();
 
         chart.getStyler().setLegendPosition(Styler.LegendPosition.InsideNE);
-        chart.getStyler().setHasAnnotations(true);
 
         Map<String, Double> avgTimeByAlgorithm = calculateAverageTimeByAlgorithm(results);
 
@@ -787,10 +785,10 @@ public class ReportGenerator {
             List<BenchmarkResult> algoResults = entry.getValue();
 
             double avgTime = algoResults.stream()
-                    .mapToLong(BenchmarkResult::getTimeNanos)
+                    .mapToDouble(BenchmarkResult::getTimeMillis)
                     .average().orElse(0);
             double avgMemory = algoResults.stream()
-                    .mapToLong(BenchmarkResult::getMemoryUsed)
+                    .mapToDouble(BenchmarkResult::getMemoryKB)
                     .average().orElse(0);
 
             double ratio = avgTime / Math.max(1, avgMemory);
@@ -802,7 +800,7 @@ public class ReportGenerator {
                 .sorted(Map.Entry.comparingByValue())
                 .forEach(entry -> {
                     try {
-                        writer.write(String.format("    %-15s: %10.2f ns/byte%n",
+                        writer.write(String.format("    %-15s: %10.2f ms/KB%n",
                                 entry.getKey(), entry.getValue()));
                     } catch (IOException e) {
                         e.printStackTrace();
@@ -810,12 +808,12 @@ public class ReportGenerator {
                 });
     }
 
-    // Helper methods
+    // Helper methods - FIXED VERSIONS
     private static Map<String, Double> calculateAverageTimeByAlgorithm(List<BenchmarkResult> results) {
         return results.stream()
                 .collect(Collectors.groupingBy(
                         BenchmarkResult::getAlgorithm,
-                        Collectors.averagingLong(BenchmarkResult::getTimeNanos)
+                        Collectors.averagingDouble(BenchmarkResult::getTimeMillis)
                 ));
     }
 
@@ -823,7 +821,7 @@ public class ReportGenerator {
         return results.stream()
                 .collect(Collectors.groupingBy(
                         BenchmarkResult::getDataType,
-                        Collectors.averagingLong(BenchmarkResult::getTimeNanos)
+                        Collectors.averagingDouble(BenchmarkResult::getTimeMillis)
                 ));
     }
 
@@ -831,7 +829,7 @@ public class ReportGenerator {
         return results.stream()
                 .collect(Collectors.groupingBy(
                         BenchmarkResult::getAlgorithm,
-                        Collectors.averagingLong(BenchmarkResult::getMemoryUsed)
+                        Collectors.averagingDouble(BenchmarkResult::getMemoryKB)
                 ));
     }
 
@@ -848,7 +846,7 @@ public class ReportGenerator {
             String bestAlgo = typeResults.stream()
                     .collect(Collectors.groupingBy(
                             BenchmarkResult::getAlgorithm,
-                            Collectors.averagingLong(BenchmarkResult::getTimeNanos)
+                            Collectors.averagingDouble(BenchmarkResult::getTimeMillis)
                     ))
                     .entrySet().stream()
                     .min(Map.Entry.comparingByValue())
@@ -874,7 +872,7 @@ public class ReportGenerator {
             String bestDataType = algoResults.stream()
                     .collect(Collectors.groupingBy(
                             BenchmarkResult::getDataType,
-                            Collectors.averagingLong(BenchmarkResult::getTimeNanos)
+                            Collectors.averagingDouble(BenchmarkResult::getTimeMillis)
                     ))
                     .entrySet().stream()
                     .min(Map.Entry.comparingByValue())

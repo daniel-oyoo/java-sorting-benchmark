@@ -1,8 +1,8 @@
-package com.sortingbenchmark.web;
+package org.example.sortingbenchmark.web;
 
-import com.sortingbenchmark.data.DataType;
-import com.sortingbenchmark.model.BenchmarkResult;
-import com.sortingbenchmark.storage.ResultRepository;
+import org.example.sortingbenchmark.data.DataType;
+import org.example.sortingbenchmark.model.BenchmarkResult;
+import org.example.sortingbenchmark.storage.ResultRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

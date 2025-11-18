@@ -1,0 +1,34 @@
+SORTING ALGORITHMS BENCHMARK - EXECUTIVE SUMMARY
+============================================================
+
+Generated: 2025-11-18 20:45:59
+Total Benchmark Runs: 195
+
+🏆 OVERALL FASTEST ALGORITHM: Tim Sort
+Average Time: 0.00 ms
+
+📊 PERFORMANCE BY DATA TYPE:
+  Sorted         :       0.00 ms
+  Nearly Sorted  :       0.00 ms
+  Reversed       :       0.00 ms
+  Few Unique     :       0.00 ms
+  Random         :       0.00 ms
+
+💾 MEMORY EFFICIENCY (Lower is Better):
+  Tim Sort       :       0.83 KB
+  Quick Sort     :       1.07 KB
+  Heap Sort      :       1.38 KB
+  Merge Sort     :       1.88 KB
+  Insertion Sort :       2.73 KB
+  Selection Sort :      15.60 KB
+  Bubble Sort    :      23.14 KB
+
+🔍 KEY INSIGHTS:
+• Tim Sort is 27.9x faster than Bubble Sort
+• Tim Sort uses 27.9x less memory than Bubble Sort
+• Best algorithm choices by data type:
+  - Random: Quick Sort
+  - Reversed: Tim Sort
+  - Few Unique: Tim Sort
+  - Sorted: Bubble Sort
+  - Nearly Sorted: Insertion Sort

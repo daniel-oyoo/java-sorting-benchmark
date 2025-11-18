@@ -1,6 +1,6 @@
-package com.sortingbenchmark.storage;
+package org.example.sortingbenchmark.storage;
 
-import com.sortingbenchmark.model.BenchmarkResult;
+import org.example.sortingbenchmark.model.BenchmarkResult;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

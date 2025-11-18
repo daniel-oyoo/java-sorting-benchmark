@@ -1,6 +1,6 @@
-package com.sortingbenchmark.analysis;
+package org.example.sortingbenchmark.analysis;
 
-import com.sortingbenchmark.model.StatisticalSummary;
+import org.example.sortingbenchmark.model.StatisticalSummary;
 import org.apache.commons.math3.stat.regression.SimpleRegression;
 
 import java.util.List;

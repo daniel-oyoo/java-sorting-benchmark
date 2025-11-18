@@ -1,14 +1,14 @@
-package com.sortingbenchmark.web;
+package org.example.sortingbenchmark.web;
 
-import com.sortingbenchmark.algorithms.*;
-import com.sortingbenchmark.data.DataGenerator;
-import com.sortingbenchmark.data.DataType;
-import com.sortingbenchmark.model.BenchmarkResult;
-import com.sortingbenchmark.model.MemoryStats;
-import com.sortingbenchmark.model.StatisticalSummary;
-import com.sortingbenchmark.storage.ResultRepository;
-import com.sortingbenchmark.visualization.ChartGenerator;
-import com.sortingbenchmark.visualization.ReportGenerator;
+import org.example.sortingbenchmark.algorithms.*;
+import org.example.sortingbenchmark.data.DataGenerator;
+import org.example.sortingbenchmark.data.DataType;
+import org.example.sortingbenchmark.model.BenchmarkResult;
+import org.example.sortingbenchmark.model.MemoryStats;
+import org.example.sortingbenchmark.model.StatisticalSummary;
+import org.example.sortingbenchmark.storage.ResultRepository;
+import org.example.sortingbenchmark.visualization.ChartGenerator;
+import org.example.sortingbenchmark.visualization.ReportGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

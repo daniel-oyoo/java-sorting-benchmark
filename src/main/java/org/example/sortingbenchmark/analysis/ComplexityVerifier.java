@@ -1,4 +1,4 @@
-package com.sortingbenchmark.analysis;
+package org.example.sortingbenchmark.analysis;
 
 import org.apache.commons.math3.stat.regression.SimpleRegression;
 

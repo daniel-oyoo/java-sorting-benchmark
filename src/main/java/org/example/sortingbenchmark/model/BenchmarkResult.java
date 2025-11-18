@@ -1,4 +1,4 @@
-package com.sortingbenchmark.model;
+package org.example.sortingbenchmark.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -70,7 +70,7 @@ public class BenchmarkResult {
     public int getArraySize() { return arraySize; }
     public void setArraySize(int arraySize) { this.arraySize = arraySize; }
 
-    public long getTimeNanos() { return timeNanos; }
+    public double getTimeNanos() { return timeNanos; }
     public void setTimeNanos(long timeNanos) { this.timeNanos = timeNanos; }
 
     public long getMemoryUsed() { return memoryUsed; }
@@ -129,8 +129,8 @@ public class BenchmarkResult {
     }
 
     // Convert to DTO
-    public com.sortingbenchmark.web.ResultDTO toDTO() {
-        return com.sortingbenchmark.web.ResultDTO.fromBenchmarkResult(this);
+    public org.example.sortingbenchmark.web.ResultDTO toDTO() {
+        return org.example.sortingbenchmark.web.ResultDTO.fromBenchmarkResult(this);
     }
 
     @Override

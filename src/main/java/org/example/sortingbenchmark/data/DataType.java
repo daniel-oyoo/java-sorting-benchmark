@@ -1,4 +1,4 @@
-package com.sortingbenchmark.data;
+package org.example.sortingbenchmark.data;
 
 public enum DataType {
     RANDOM("Random"),

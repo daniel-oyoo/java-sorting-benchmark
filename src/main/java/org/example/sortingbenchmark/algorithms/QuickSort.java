@@ -1,4 +1,4 @@
-package com.sortingbenchmark.algorithms;
+package org.example.sortingbenchmark.algorithms;
 
 import java.util.Random;
 
